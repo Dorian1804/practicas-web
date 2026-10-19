@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="estilosform.css">
+</head>
+
+<body>
+
+<script>
+function showForm(tipo) {
+    const registro = document.getElementById("contenedor-registro");
+    const login = document.getElementById("contenedor-login");
+    const botones = document.querySelectorAll(".tab-btn");
+
+    if (tipo === 'registro') {
+        registro.classList.remove('hidden');
+        login.classList.add('hidden');
+        botones[0].classList.add('active');
+        botones[1].classList.remove('active');
+    } else {
+        registro.classList.add('hidden');
+        login.classList.remove('hidden');
+        botones[0].classList.remove('active');
+        botones[1].classList.add('active');
+    }
+}
+</script>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showForm('registro')">Registro</button>
+        <button class="tab-btn" onclick="showForm('login')">Login</button>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="contenedor-registro">
+        <h2>Registro de Perfil</h2>
+
+        <form id="form-registro">
+
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" name="nombre" required>
+            </div>
+
+            <div class="grid-row">
+                <div class="form-group">
+                    <label>Fecha de Nacimiento</label>
+                    <input type="date" name="nacimiento" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nivel Educativo</label>
+                    <select name="educacion" required>
+                        <option value="">Seleccione uno...</option>
+                        <option value="preparatoria">Preparatoria</option>
+                        <option value="ingenieria">Ingeniería</option>
+                        <option value="maestria">Maestría</option>
+                        <option value="doctorado">Doctorado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-row">
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" name="telefono" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Horas al día programando</label>
+                    <input type="number" name="horas" min="0" max="24" step="0.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" name="email" required>
+                </div>
+            </div>
+
+            <div class="grid-row">
+                <div class="form-group">
+                    <label>Nickname</label>
+                    <input type="text" name="nickname" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="REPLACE_WITH_LOCAL_VALUE" name="REPLACE_WITH_LOCAL_VALUE" required>
+                </div>
+            </div>
+
+            <button type="submit">Registrar Información</button>
+        </form>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="contenedor-login" class="hidden">
+        <h2>Acceso al Sistema</h2>
+
+        <form id="form-login">
+            <div class="form-group">
+                <label>Nickname</label>
+                <input type="text" name="nickname" required>
+            </div>
+
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="REPLACE_WITH_LOCAL_VALUE" name="REPLACE_WITH_LOCAL_VALUE" required>
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>2026 &copy; Emiliano Rivera</p>
+</footer>
+
+<script src="controler.js"></script>
+
+</body>
+</html>

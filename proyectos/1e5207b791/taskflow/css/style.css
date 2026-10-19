@@ -1,0 +1,281 @@
+:root {
+  --azul: #2563eb;
+  --azul-oscuro: #1d4ed8;
+  --gris-texto: #6b7280;
+  --gris-borde: #e5e7eb;
+  --rojo: #ef4444;
+  --amarillo: #f5b400;
+  --verde: #22c55e;
+  --fondo: #f9fafb;
+  --blanco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--fondo);
+  color: #111827;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  padding: 16px 16px 8px;
+  text-align: center;
+  background: var(--blanco);
+}
+
+.app-title {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--azul);
+  text-align: center;
+}
+
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav-link {
+  flex: 1;
+  max-width: 160px;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--gris-texto);
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link.active {
+  background: var(--azul);
+  color: var(--blanco);
+  border-color: var(--azul);
+}
+
+/* ---------- Main / Layout ---------- */
+.app-main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: 32px;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* ---------- Formulario ---------- */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input,
+.task-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--blanco);
+}
+
+.task-input:focus,
+.task-select:focus {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+}
+
+.btn-add {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--azul);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background: var(--azul-oscuro);
+}
+
+/* ---------- Tablero ---------- */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.count {
+  background: var(--gris-borde);
+  color: #374151;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 8px;
+}
+
+.empty-msg {
+  color: var(--gris-texto);
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 8px 2px;
+}
+
+/* ---------- Tarjeta de tarea ---------- */
+.task-card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-left: 5px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.task-card.prioridad-alta {
+  border-left-color: var(--rojo);
+}
+
+.task-card.prioridad-media {
+  border-left-color: var(--amarillo);
+}
+
+.task-card.prioridad-baja {
+  border-left-color: var(--verde);
+}
+
+.task-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-action {
+  min-width: 32px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--gris-borde);
+  background: var(--blanco);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.btn-action:hover {
+  background: var(--fondo);
+}
+
+.btn-delete {
+  color: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.btn-delete:hover {
+  background: #fef2f2;
+}
+
+/* ---------- Métricas ---------- */
+.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+}
+
+.metric-label {
+  color: var(--gris-texto);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  color: var(--azul);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  text-align: center;
+  background: var(--azul);
+  color: #111827;
+  padding: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- Responsive: escritorio ---------- */
+@media (min-width: 700px) {
+  .board {
+    flex-direction: row;
+  }
+
+  .column {
+    flex: 1;
+  }
+
+  .task-form {
+    flex-direction: row;
+  }
+
+  .task-input {
+    flex: 2;
+  }
+
+  .task-select {
+    flex: 1;
+  }
+
+  .btn-add {
+    flex: 0 0 140px;
+  }
+
+  .metrics {
+    flex-direction: row;
+  }
+
+  .metric-card {
+    flex: 1;
+  }
+}

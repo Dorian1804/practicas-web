@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Gastos</title>
+  <link rel="stylesheet" href="style (1).css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <!-- Logo del CETI (SVG inline para no depender de imagen externa) -->
+    <div class="logo-wrap">
+      <img
+        src="imagenes/logo_ceti.jpeg"
+        alt="Logo CETI"
+
+        class="logo-img"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+      />
+      <!-- Fallback cuando no carga la imagen -->
+      <div id="logo-fallback" class="logo-fallback" style="display:none;">
+        <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#1a1a2e" stroke="#f5a623" stroke-width="3"/>
+          <text x="32" y="38" text-anchor="middle" font-size="18" font-weight="bold"
+                font-family="Arial" fill="#f5a623">CETI</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Subtítulo gris claro -->
+    <p class="header-subtitle">CETI Plantel Tonalá – Desarrollo de Software</p>
+
+    <!-- Título principal verde -->
+    <h1 class="app-title">Gestor de Gastos</h1>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="main-content">
+
+    <!-- Tarjeta principal del formulario -->
+    <div class="card form-card">
+
+      <!-- Total acumulado -->
+      <div class="total-section">
+        <span class="total-label">Gasto Total Acumulado</span>
+        <span class="total-amount" id="totalAcumulado">$0.00</span>
+      </div>
+
+      <!-- Formulario de registro -->
+      <div class="form-section">
+        <h2 class="form-title">Registrar Nuevo Gasto</h2>
+
+        <label class="field-label" for="inputDescripcion">Descripción</label>
+        <input
+          type="text"
+          id="inputDescripcion"
+          class="field-input"
+          placeholder="Ej. Tacos de la esquina"
+          maxlength="100"
+          autocomplete="off"
+        />
+
+        <label class="field-label" for="inputMonto">Monto ($)</label>
+        <input
+          type="number"
+          id="inputMonto"
+          class="field-input"
+          placeholder="Ej. 150.50"
+          min="0.01"
+          step="0.01"
+        />
+        <!-- Mensaje de error de validación -->
+        <p class="error-msg" id="errorMonto" style="display:none;">
+          ⚠ El valor debe ser mayor o igual a 0.01
+        </p>
+
+        <button class="btn-add" id="btnAgregar">Añadir Gasto</button>
+      </div>
+
+      <!-- Historial de gastos -->
+      <div class="history-section">
+        <h2 class="history-title">Movimientos Recientes</h2>
+        <div id="listaGastos">
+          <p class="empty-msg" id="emptyMsg">No hay gastos registrados aún.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p class="footer-name">2026 &copy; Dorian Emiliano Rivera Mendez</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temas Educativos Interactivos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #e0f7fa;
+        }
+        header {
+            background: linear-gradient(90deg, #00796b, #004d40);
+            color: #fff;
+            padding: 1em 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #fff;
+            cursor: pointer;
+            padding: 15px;
+            background: linear-gradient(90deg, #0288d1, #0277bd);
+            border-radius: 5px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        h2:hover {
+            background: linear-gradient(90deg, #0277bd, #01579b);
+        }
+        .content {
+            margin: 0;
+            padding: 0 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #0288d1;
+            border-radius: 0 0 5px 5px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+        }
+        .icon {
+            transition: transform 0.3s;
+        }
+        .active .icon {
+            transform: rotate(90deg);
+        }
+        .button {
+            background-color: #0288d1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #0277bd;
+        }
+        .extra-info {
+            display: none;
+            padding-top: 10px;
+        }
+        .content img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Página de Progresiones Cultura Digital II por: kenay romo,  vania angulo</h1>
+    </header>
+    <div class="container">
+        <section>
+            <h2>Progresión 1: Herramientas Digitales para el Aprendizaje <span class="icon"><i class="fas fa-chevron-right"></i></span></h2>
+            <div class="content">
+                <p>Utiliza herramientas digitales para el aprendizaje que le permiten acceder al conocimiento y la experiencia, innovar y hacer más eficientes los procesos en el desarrollo de proyectos aplicados a las Ciencias Naturales, Experimentales y Tecnología, Ciencias Sociales, Humanidades, Recursos Sociocognitivos y Socioemocionales según sus necesidades y contextos, algunas de estas son:</p>
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="Herramientas Digitales">
+                <button class="button" onclick="toggleInfo('info1')">Ver más información</button>
+                <div id="info1" class="extra-info">
+                    <p><b>Excel:</b> Potente hoja de cálculo para hacer análisis de datos y crear gráficos; es de Microsoft 365.</p>
+                    <p><b>Hojas de cálculo:</b> Hoja de cálculo en línea que facilita la gestión de datos, cálculos y visualización de información de manera colaborativa; es de Google Workspace.</p>
+                    <p><b>Presentaciones:</b> Herramienta para crear presentaciones en línea con operaciones de colaboración en tiempo real; pertenece a Google.</p>
+                    <p><b>Teams:</b> Permite conectarte con tus amigos, compañeros de escuela o para tus clases por medio de una videollamada grupal; es de la suite Office.</p>
+                    <p><b>Word:</b> Procesador de texto ampliamente utilizado con características avanzadas para la creación y edición de documentos; pertenece a la suite Office.</p>
+                    <p><b>PowerPoint:</b> Herramienta para crear presentaciones profesionales con una amplia variedad de plantillas y herramientas de diseño; pertenece a Office.</p>
+                    <p><b>Canva:</b> Crea gráficos y materiales visuales; es muy famosa por sus plantillas personalizables.</p>
+                    <p><b>Documentos:</b> Aplicación de notas que permite capturar, organizar y compartir notas, imágenes y documentos.</p>
+                    <p><b>Meet:</b> Permite conectarte con tus amigos, compañeros de la escuela o para tus clases por medio de una videollamada grupal; es de la suite de Google.</p>
+                    <p><b>Evernote:</b> Procesador de texto en línea que permite la creación y edición de documentos en tiempo real; es ideal para trabajar en proyectos colaborativos y compartir documentos con otros usuarios; es de Google.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Progresión 2: Colaboración con TICCAD <span class="icon"><i class="fas fa-chevron-right"></i></span></h2>
+            <div class="content">
+                <p>Colabora en equipos de trabajo con el uso de las Tecnologías de la Información, Comunicación, Conocimiento y Aprendizajes Digitales (TICCAD) para interactuar, comunicarse, investigar, buscar, discriminar y gestionar información.</p>
+                <img src="data:image/jpeg;base64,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" alt="Colaboración con TICCAD">
+                <button class="button" onclick="toggleInfo('info2')">Ver más información</button>
+                <div id="info2" class="extra-info">
+                    <p>Las TICCAD son tecnologías que nos ayudan a comunicarnos, aprender y acceder a la información de una manera más rápida y cómoda en el mundo digital.</p>
+                    <p>Estas tecnologías brindan una amplia gama de herramientas y plataformas que pueden ser aprovechadas en tu entorno para potenciar la colaboración en la investigación y la mejora de los servicios públicos en tu comunidad.</p>
+                    <p><b>Navegando en el contenido digital:</b> La principal función de los contenidos digitales es expresar, de forma creativa e innovadora, información, ideas o propuestas en una sociedad cada vez más acostumbrada a la consulta digital de imágenes, audios, videos, textos, datos y gráficas.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Progresión 3: Teoría del Color y Metodología del Diseño <span class="icon"><i class="fas fa-chevron-right"></i></span></h2>
+            <div class="content">
+                <p>Conoce la teoría del color y metodología del diseño para la elaboración de contenidos digitales para sus actividades académicas y cotidianas de acuerdo con su contexto.</p>
+                <img src="https://i.pinimg.com/originals/aa/23/84/aa2384a6fa4fdc90dade8f374f98cd76.jpg" alt="Teoría del Color y Metodología del Diseño">
+                <button class="button" onclick="toggleInfo('info3')">Ver más información</button>
+                <div id="info3" class="extra-info">
+                    <p><b>Teoría del color:</b> La teoría del color y metodología del diseño son pilares esenciales para la creación de contenidos digitales atractivos.</p>
+                    <p><b>Círculo cromático:</b> Es una representación visual de todos los colores posibles. Se utiliza para comprender las relaciones entre los colores primarios.</p>
+                    <p><b>Armonía de colores:</b> Es la elección de colores que funcionan bien juntos.</p>
+                    <p><b>Contraste:</b> El contraste entre los colores puede ayudar a destacar elementos importantes en un diseño.</p>
+                    <p><b>Psicología del color:</b> Estudia los colores sobre la conducta humana; pueden provocar emociones y sentimientos específicos.</p>
+                    <p><b>Gráficos:</b> Los gráficos se utilizan para hacer la información visual y comprensible.</p>
+                    <p><b>Los vectores:</b> Son gráficos que se definen por fórmulas matemáticas. Se utilizan para ilustraciones digitales, dibujos técnicos y logotipos. Ejemplo de estas imágenes vectoriales son aquellas originadas como ilustrador, donde se trabaja con figuras geométricas, líneas y curvas que son editables mediante los tensores y nodos.</p>
+                    <p><b>Los mapas de bits:</b> Son imágenes compuestas por píxeles, habitualmente generadas por cámaras fotográficas y trabajadas en Photoshop.</p>
+                    <p><b>Metodología del diseño para la elaboración de contenidos digitales:</b> La metodología del diseño es un enfoque sistemático y estructurado para la creación de contenidos digitales.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Progresión 4: Investigación Digital <span class="icon"><i class="fas fa-chevron-right"></i></span></h2>
+            <div class="content">
+                <p>Conoce y aplica técnicas y métodos de investigación digital como ciberetnografía, análisis del contenido en línea, focus group (grupo de foco) online, entrevista online en la metodología digital, métodos de investigación cualitativa online (MICO), entrevista asistida por computadora, análisis de redes sociales (ARS) para buscar, recopilar, extraer, organizar y analizar información de la situación, fenómeno o problemática de su interés conforme a su contexto y recursos.</p>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0s3NSlxo-eZ5TVb-KyrtDx8COdm8DgrUaJg&s" alt="Investigación Digital">
+                <button class="button" onclick="toggleInfo('info4')">Ver más información</button>
+                <div id="info4" class="extra-info">
+                    <p><b>Investigación Digital:</b> Esta progresión se centra en el uso de técnicas y métodos de investigación digital para buscar, recopilar, extraer, organizar y analizar información en entornos digitales. Algunas de las técnicas mencionadas incluyen:</p>
+                    <ul>
+                        <li>Ciberetnografía</li>
+                        <li>Análisis del contenido en línea</li>
+                        <li>Focus group (grupo de foco) online</li>
+                        <li>Entrevista online en la metodología digital</li>
+                        <li>Métodos de investigación cualitativa online (MICO)</li>
+                        <li>Entrevista asistida por computadora</li>
+                        <li>Análisis de redes sociales (ARS)</li>
+                    </ul>
+                </div>
+            </section>        
+        <section>
+            <h2>Progresión 5: Representación de Soluciones en Páginas Web <span class="icon"><i class="fas fa-chevron-right"></i></span></h2>
+            <div class="content">
+                <p>Representa la solución de la situación, fenómeno o problemática a través de páginas web (hosting u hospedaje, dominio, FTP, usuarios, contraseñas), con el lenguaje de marcas Hyper Text Markup Language o HTML.</p>
+                <img src="https://th.bing.com/th/id/OIP.iApH2aZROYLzf3kJOWyq0gHaDt?w=317&h=174&c=7&r=0&o=5&dpr=1.3&pid=1.7">
+                <button class="button" onclick="toggleInfo('info5')">Ver más información</button>
+                <div id="info5" class="extra-info">
+                    <p><b>Representación de Soluciones en Páginas Web:</b> Esta progresión se enfoca en la representación de soluciones a través de páginas web utilizando el lenguaje de marcas Hyper Text Markup Language o HTML. Algunos elementos importantes a considerar son:</p>
+                    <ul>
+                        <li>Hosting u hospedaje</li>
+                        <li>Dominio</li>
+                        <li>FTP</li>
+                        <li>Usuarios</li>
+                        <li>Contraseñas</li>
+                    </ul>
+                </div>
+        </section>
+        <section>
+            <h2>Progresión 6: Herramientas en Línea para Manejo de Información <span class="icon"><i class="fas fa-chevron-right"></i></span></h2>
+            <div class="content">
+                <p>Utiliza herramientas en línea que permiten investigar y manejar información de situaciones, fenómenos o problemáticas del contexto personal, académico, social y ambiental para difundirla, recopilarla, extraerla, exportarla y analizarla en forma estructurada y organizada.</p>
+                <img src="https://th.bing.com/th/id/OIP.nNsnzWvYpiPYvtJpyt_1_gHaFj?w=230&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Herramientas en Línea">
+                <button class="button" onclick="toggleInfo('info6')">Ver más información</button>
+                <div id="info6" class="extra-info">
+                    <p><b>Herramientas en Línea para Manejo de Información:</b> En esta progresión se utilizan herramientas en línea para investigar y manejar información de diversas situaciones, fenómenos o problemáticas. Algunas de estas herramientas incluyen:</p>
+                    <ul>
+                        <li>Plataformas de investigación académica</li>
+                        <li>Herramientas de gestión de proyectos</li>
+                        <li>Software de análisis de datos</li>
+                        <li>Aplicaciones de recopilación de datos</li>
+                    </ul>
+                </div>
+        </section>
+        <section>
+            <h2>Progresión 7: Procesamiento de Datos <span class="icon"><i class="fas fa-chevron-right"></i></span></h2>
+            <div class="content">
+                <p>Procesa datos de la situación, fenómeno o problemática investigada mediante herramientas de software que calculen medidas de tendencia central (media, mediana y moda) y de dispersión (desviación estándar y varianza) y su representación gráfica (barras, pastel, líneas embudo, mapas, diagramas de dispersión, diagramas de Gantt), para contribuir a su análisis.</p>
+                <img src="data:image/jpeg;base64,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" alt="Procesamiento de Datos">
+                <button class="button" onclick="toggleInfo('info7')">Ver más información</button>
+                <div id="info7" class="extra-info">
+                    <p><b>Procesamiento de Datos:</b> En esta progresión se enfoca en procesar datos mediante herramientas de software que calculen medidas estadísticas y su representación gráfica para contribuir al análisis de la información. Algunos aspectos relevantes son:</p>
+                    <ul>
+                        <li>Medidas de tendencia central: media, mediana y moda</li>
+                        <li>Medidas de dispersión: desviación estándar y varianza</li>
+                        <li>Representación gráfica: barras, pastel, líneas, embudo, mapas, diagramas de dispersión, diagramas de Gantt, entre otros.</li>
+                    </ul>
+                </div>
+        </section>
+    </div>
+    <script>
+        function toggleInfo(id) {
+            var info = document.getElementById(id);
+            info.style.display = (info.style.display === "none" || info.style.display === "") ? "block" : "none";
+        }
+
+        document.querySelectorAll('h2').forEach(h2 => {
+            h2.addEventListener('click', () => {
+                const content = h2.nextElementSibling;
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    h2.classList.remove('active');
+                } else {
+                    document.querySelectorAll('.content').forEach(content => {
+                        content.style.maxHeight = null;
+                    });
+                    document.querySelectorAll('h2').forEach(h2 => {
+                        h2.classList.remove('active');
+                    });
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    h2.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

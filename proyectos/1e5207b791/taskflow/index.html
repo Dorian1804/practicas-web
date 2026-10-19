@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow SPA</title>
+  <style>
+:root {
+  --azul: #2563eb;
+  --azul-oscuro: #1d4ed8;
+  --gris-texto: #6b7280;
+  --gris-borde: #e5e7eb;
+  --rojo: #ef4444;
+  --amarillo: #f5b400;
+  --verde: #22c55e;
+  --fondo: #f9fafb;
+  --blanco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--fondo);
+  color: #111827;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  padding: 16px 16px 8px;
+  text-align: center;
+  background: var(--blanco);
+}
+
+.app-title {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--azul);
+  text-align: center;
+}
+
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav-link {
+  flex: 1;
+  max-width: 160px;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--gris-texto);
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link.active {
+  background: var(--azul);
+  color: var(--blanco);
+  border-color: var(--azul);
+}
+
+/* ---------- Main / Layout ---------- */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: 32px;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+/* ---------- Formulario ---------- */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input,
+.task-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--blanco);
+}
+
+.task-input:focus,
+.task-select:focus {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+}
+
+.btn-add {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--azul);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background: var(--azul-oscuro);
+}
+
+/* ---------- Tablero ---------- */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.count {
+  background: var(--gris-borde);
+  color: #374151;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 8px;
+}
+
+.empty-msg {
+  color: var(--gris-texto);
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 8px 2px;
+}
+
+/* ---------- Tarjeta de tarea ---------- */
+.task-card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-left: 5px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.task-card.prioridad-alta {
+  border-left-color: var(--rojo);
+}
+
+.task-card.prioridad-media {
+  border-left-color: var(--amarillo);
+}
+
+.task-card.prioridad-baja {
+  border-left-color: var(--verde);
+}
+
+.task-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-action {
+  min-width: 32px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--gris-borde);
+  background: var(--blanco);
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.btn-action:hover {
+  background: var(--fondo);
+}
+
+.btn-delete {
+  color: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.btn-delete:hover {
+  background: #fef2f2;
+}
+
+/* ---------- Métricas ---------- */
+.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-card {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+}
+
+.metric-label {
+  color: var(--gris-texto);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  color: var(--azul);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  text-align: center;
+  background: var(--azul);
+  color: #111827;
+  padding: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- Responsive: escritorio ---------- */
+@media (min-width: 700px) {
+  .board {
+    flex-direction: row;
+  }
+
+  .column {
+    flex: 1;
+  }
+
+  .task-form {
+    flex-direction: row;
+  }
+
+  .task-input {
+    flex: 2;
+  }
+
+  .task-select {
+    flex: 1;
+  }
+
+  .btn-add {
+    flex: 0 0 140px;
+  }
+
+  .metrics {
+    flex-direction: row;
+  }
+
+  .metric-card {
+    flex: 1;
+  }
+}
+
+/* ---------- Responsive: escritorio grande ---------- */
+@media (min-width: 1024px) {
+  .app-main {
+    max-width: 960px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="app-header">
+    <h1 class="app-title">TaskFlow SPA</h1>
+    <nav class="app-nav">
+      <a href="#tablero" class="nav-link" data-route="tablero">Tablero</a>
+      <a href="#metricas" class="nav-link" data-route="metricas">Métricas</a>
+    </nav>
+  </header>
+
+  <main id="app" class="app-main">
+
+    <!-- Vista: Tablero -->
+    <section id="view-tablero" class="view">
+
+      <form id="task-form" class="task-form">
+        <input
+          type="text"
+          id="task-title"
+          class="task-input"
+          placeholder="Nueva tarea..."
+          autocomplete="off"
+          required
+        >
+        <select id="task-priority" class="task-select">
+          <option value="baja">Prioridad Baja</option>
+          <option value="media" selected>Prioridad Media</option>
+          <option value="alta">Prioridad Alta</option>
+        </select>
+        <button type="submit" class="btn-add">+ Agregar</button>
+      </form>
+
+      <div class="board">
+        <div class="column" data-status="pendiente">
+          <div class="column-header">
+            <span>Por hacer</span>
+            <span class="count" id="count-pendiente">0</span>
+          </div>
+          <div class="column-body" id="list-pendiente"></div>
+        </div>
+
+        <div class="column" data-status="progreso">
+          <div class="column-header">
+            <span>En progreso</span>
+            <span class="count" id="count-progreso">0</span>
+          </div>
+          <div class="column-body" id="list-progreso"></div>
+        </div>
+
+        <div class="column" data-status="terminado">
+          <div class="column-header">
+            <span>Terminado</span>
+            <span class="count" id="count-terminado">0</span>
+          </div>
+          <div class="column-body" id="list-terminado"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Vista: Métricas -->
+    <section id="view-metricas" class="view" hidden>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Total de Tareas</div>
+          <div class="metric-value" id="metric-total">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Pendientes</div>
+          <div class="metric-value" id="metric-pendientes">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">En Curso</div>
+          <div class="metric-value" id="metric-curso">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Completadas</div>
+          <div class="metric-value" id="metric-completadas">0 (0%)</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    2026 &copy; Dorin Emiliano Rivera Mendez 
+  </footer>
+
+  <script>
+/* =========================================================
+   TaskFlow SPA
+   - Enrutamiento basado en Hash (#tablero / #metricas)
+   - Persistencia de datos en un archivo JSON local
+     (tasks.json), leído/escrito mediante localStorage,
+     ya que un navegador no puede escribir directamente en
+     el sistema de archivos del servidor sin backend.
+   ========================================================= */
+
+const STORAGE_KEY = "taskflow_tasks_json";
+
+/* ---------------------------------------------------------
+   Capa de persistencia (simula un archivo JSON)
+   --------------------------------------------------------- */
+function loadTasks() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return [];
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    console.error("Error leyendo tasks.json:", e);
+    return [];
+  }
+}
+
+function saveTasks(tasks) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks, null, 2));
+}
+
+let tasks = loadTasks();
+
+/* ---------------------------------------------------------
+   Utilidades
+   --------------------------------------------------------- */
+function generarId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function crearTarea(titulo, prioridad) {
+  return {
+    id: generarId(),
+    titulo: titulo.trim(),
+    prioridad: prioridad, // "baja" | "media" | "alta"
+    estado: "pendiente",  // "pendiente" | "progreso" | "terminado"
+  };
+}
+
+/* ---------------------------------------------------------
+   Referencias al DOM
+   --------------------------------------------------------- */
+const form = document.getElementById("task-form");
+const inputTitulo = document.getElementById("task-title");
+const selectPrioridad = document.getElementById("task-priority");
+
+const listaPendiente = document.getElementById("list-pendiente");
+const listaProgreso = document.getElementById("list-progreso");
+const listaTerminado = document.getElementById("list-terminado");
+
+const countPendiente = document.getElementById("count-pendiente");
+const countProgreso = document.getElementById("count-progreso");
+const countTerminado = document.getElementById("count-terminado");
+
+const viewTablero = document.getElementById("view-tablero");
+const viewMetricas = document.getElementById("view-metricas");
+const navLinks = document.querySelectorAll(".nav-link");
+
+const metricTotal = document.getElementById("metric-total");
+const metricPendientes = document.getElementById("metric-pendientes");
+const metricCurso = document.getElementById("metric-curso");
+const metricCompletadas = document.getElementById("metric-completadas");
+
+/* ---------------------------------------------------------
+   Render del tablero
+   --------------------------------------------------------- */
+function crearElementoTarea(tarea) {
+  const card = document.createElement("div");
+  card.className = `task-card prioridad-${tarea.prioridad}`;
+  card.dataset.id = tarea.id;
+
+  const titulo = document.createElement("div");
+  titulo.className = "task-title";
+  titulo.textContent = tarea.titulo;
+  card.appendChild(titulo);
+
+  const acciones = document.createElement("div");
+  acciones.className = "task-actions";
+
+  if (tarea.estado === "progreso") {
+    const btnIzq = document.createElement("button");
+    btnIzq.className = "btn-action";
+    btnIzq.textContent = "←";
+    btnIzq.title = "Regresar a Por hacer";
+    btnIzq.addEventListener("click", () => cambiarEstado(tarea.id, "pendiente"));
+    acciones.appendChild(btnIzq);
+  }
+
+  if (tarea.estado === "pendiente" || tarea.estado === "progreso") {
+    const btnDer = document.createElement("button");
+    btnDer.className = "btn-action";
+    btnDer.textContent = "→";
+    btnDer.title = "Avanzar";
+    btnDer.addEventListener("click", () => {
+      const siguiente = tarea.estado === "pendiente" ? "progreso" : "terminado";
+      cambiarEstado(tarea.id, siguiente);
+    });
+    acciones.appendChild(btnDer);
+  }
+
+  if (tarea.estado === "terminado") {
+    const btnIzq = document.createElement("button");
+    btnIzq.className = "btn-action";
+    btnIzq.textContent = "←";
+    btnIzq.title = "Regresar a En progreso";
+    btnIzq.addEventListener("click", () => cambiarEstado(tarea.id, "progreso"));
+    acciones.appendChild(btnIzq);
+  }
+
+  const btnEliminar = document.createElement("button");
+  btnEliminar.className = "btn-action btn-delete";
+  btnEliminar.textContent = "✕";
+  btnEliminar.title = "Eliminar tarea";
+  btnEliminar.addEventListener("click", () => eliminarTarea(tarea.id));
+  acciones.appendChild(btnEliminar);
+
+  card.appendChild(acciones);
+  return card;
+}
+
+function renderTablero() {
+  listaPendiente.innerHTML = "";
+  listaProgreso.innerHTML = "";
+  listaTerminado.innerHTML = "";
+
+  const pendientes = tasks.filter((t) => t.estado === "pendiente");
+  const progreso = tasks.filter((t) => t.estado === "progreso");
+  const terminado = tasks.filter((t) => t.estado === "terminado");
+
+  const listas = [
+    { data: pendientes, contenedor: listaPendiente },
+    { data: progreso, contenedor: listaProgreso },
+    { data: terminado, contenedor: listaTerminado },
+  ];
+
+  listas.forEach(({ data, contenedor }) => {
+    if (data.length === 0) {
+      const vacio = document.createElement("div");
+      vacio.className = "empty-msg";
+      vacio.textContent = "Sin tareas";
+      contenedor.appendChild(vacio);
+    } else {
+      data.forEach((tarea) => contenedor.appendChild(crearElementoTarea(tarea)));
+    }
+  });
+
+  countPendiente.textContent = pendientes.length;
+  countProgreso.textContent = progreso.length;
+  countTerminado.textContent = terminado.length;
+}
+
+/* ---------------------------------------------------------
+   Render de métricas
+   --------------------------------------------------------- */
+function renderMetricas() {
+  const total = tasks.length;
+  const pendientes = tasks.filter((t) => t.estado === "pendiente").length;
+  const enCurso = tasks.filter((t) => t.estado === "progreso").length;
+  const completadas = tasks.filter((t) => t.estado === "terminado").length;
+  const porcentaje = total === 0 ? 0 : Math.round((completadas / total) * 100);
+
+  metricTotal.textContent = total;
+  metricPendientes.textContent = pendientes;
+  metricCurso.textContent = enCurso;
+  metricCompletadas.textContent = `${completadas} (${porcentaje}%)`;
+}
+
+function render() {
+  renderTablero();
+  renderMetricas();
+}
+
+/* ---------------------------------------------------------
+   Acciones sobre tareas
+   --------------------------------------------------------- */
+function agregarTarea(titulo, prioridad) {
+  tasks.push(crearTarea(titulo, prioridad));
+  saveTasks(tasks);
+  render();
+}
+
+function cambiarEstado(id, nuevoEstado) {
+  const tarea = tasks.find((t) => t.id === id);
+  if (!tarea) return;
+  tarea.estado = nuevoEstado;
+  saveTasks(tasks);
+  render();
+}
+
+function eliminarTarea(id) {
+  tasks = tasks.filter((t) => t.id !== id);
+  saveTasks(tasks);
+  render();
+}
+
+/* ---------------------------------------------------------
+   Formulario (con validación de campo requerido)
+   --------------------------------------------------------- */
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const titulo = inputTitulo.value.trim();
+  const prioridad = selectPrioridad.value;
+
+  if (!titulo) {
+    inputTitulo.reportValidity();
+    return;
+  }
+
+  agregarTarea(titulo, prioridad);
+
+  form.reset();
+  selectPrioridad.value = "media"; // prioridad media predeterminada
+  inputTitulo.focus();
+});
+
+/* ---------------------------------------------------------
+   Enrutamiento basado en Hash (sin refrescar la página)
+   --------------------------------------------------------- */
+const rutas = {
+  tablero: viewTablero,
+  metricas: viewMetricas,
+};
+
+function navegar() {
+  const hash = window.location.hash.replace("#", "") || "tablero";
+  const ruta = rutas[hash] ? hash : "tablero";
+
+  Object.entries(rutas).forEach(([nombre, seccion]) => {
+    seccion.hidden = nombre !== ruta;
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.dataset.route === ruta);
+  });
+
+  if (ruta === "metricas") {
+    renderMetricas();
+  }
+}
+
+window.addEventListener("hashchange", navegar);
+
+/* ---------------------------------------------------------
+   Inicialización
+   --------------------------------------------------------- */
+function init() {
+  if (!window.location.hash) {
+    window.location.hash = "#tablero";
+  }
+  navegar();
+  render();
+}
+
+init();
+
+</script>
+</body>
+</html>

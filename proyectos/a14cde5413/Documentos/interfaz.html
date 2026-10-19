@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja de Ahorros Interactiva</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            width: 350px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .container h2 {
+            color: #333;
+        }
+        .hidden {
+            display: none;
+        }
+        .input-field, .btn {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        .btn {
+            background-color: #007bff;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .message {
+            color: #007bff;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Caja de Ahorros</h2>
+    
+    <!-- Pantalla de registro -->
+    <div id="register-screen">
+        <p>Registro de nuevo usuario:</p>
+        <input type="text" id="name-input" class="input-field" placeholder="Nombre completo">
+        <input type="REPLACE_WITH_LOCAL_VALUE" id="pin-input" class="input-field" placeholder="PIN de 4 dígitos">
+        <label>
+            <input type="checkbox" id="interest-checkbox">
+            Activar interés (2% anual)
+        </label>
+        <button class="btn" onclick="register()">Registrar</button>
+        <p id="register-message" class="message"></p>
+    </div>
+    
+    <!-- Menú principal -->
+    <div id="menu-screen" class="hidden">
+        <p>Bienvenido, <span id="user-name"></span></p>
+        <p>Saldo actual: $<span id="balance"></span></p>
+        <button class="btn" onclick="showDeposit()">Depositar</button>
+        <button class="btn" onclick="showWithdraw()">Retirar</button>
+        <button class="btn" onclick="applyInterest()">Aplicar Interés</button>
+        <button class="btn" onclick="logout()">Salir</button>
+    </div>
+    
+    <!-- Pantalla de depósito -->
+    <div id="deposit-screen" class="hidden">
+        <p>Ingresa el monto a depositar:</p>
+        <input type="number" id="deposit-amount" class="input-field" placeholder="Monto a depositar">
+        <button class="btn" onclick="deposit()">Depositar</button>
+        <button class="btn" onclick="showMenu()">Cancelar</button>
+        <p id="deposit-message" class="message"></p>
+    </div>
+
+    <!-- Pantalla de retiro -->
+    <div id="withdraw-screen" class="hidden">
+        <p>Ingresa el monto a retirar:</p>
+        <input type="number" id="withdraw-amount" class="input-field" placeholder="Monto a retirar">
+        <button class="btn" onclick="withdraw()">Retirar</button>
+        <button class="btn" onclick="showMenu()">Cancelar</button>
+        <p id="withdraw-message" class="message"></p>
+    </div>
+</div>
+
+<script>
+    let userName = '';
+    let pin = '';
+    let balance = 0;
+    let interestEnabled = false;
+    const interestRate = 0.02;
+
+    function register() {
+        userName = document.getElementById("name-input").value;
+        pin = document.getElementById("pin-input").value;
+        interestEnabled = document.getElementById("interest-checkbox").checked;
+        const message = document.getElementById("register-message");
+        
+        if (userName && pin.length === 4) {
+            balance = 0;
+            document.getElementById("register-screen").classList.add("hidden");
+            document.getElementById("menu-screen").classList.remove("hidden");
+            document.getElementById("user-name").innerText = userName;
+            document.getElementById("balance").innerText = balance;
+            message.innerText = '';
+        } else {
+            message.innerText = 'Por favor, completa todos los campos correctamente.';
+        }
+    }
+
+    function showMenu() {
+        document.getElementById("deposit-screen").classList.add("hidden");
+        document.getElementById("withdraw-screen").classList.add("hidden");
+        document.getElementById("menu-screen").classList.remove("hidden");
+        document.getElementById("balance").innerText = balance.toFixed(2);
+    }
+
+    function showDeposit() {
+        document.getElementById("menu-screen").classList.add("hidden");
+        document.getElementById("deposit-screen").classList.remove("hidden");
+    }
+
+    function showWithdraw() {
+        document.getElementById("menu-screen").classList.add("hidden");
+        document.getElementById("withdraw-screen").classList.remove("hidden");
+    }
+
+    function deposit() {
+        const amount = parseFloat(document.getElementById("deposit-amount").value);
+        const message = document.getElementById("deposit-message");
+
+        if (amount > 0) {
+            balance += amount;
+            message.innerText = 'Depósito exitoso.';
+            document.getElementById("balance").innerText = balance.toFixed(2);
+        } else {
+            message.innerText = 'Por favor, ingresa un monto válido.';
+        }
+        document.getElementById("deposit-amount").value = '';
+    }
+
+    function withdraw() {
+        const amount = parseFloat(document.getElementById("withdraw-amount").value);
+        const message = document.getElementById("withdraw-message");
+
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            message.innerText = 'Retiro exitoso.';
+            document.getElementById("balance").innerText = balance.toFixed(2);
+        } else {
+            message.innerText = 'Monto no válido o saldo insuficiente.';
+        }
+        document.getElementById("withdraw-amount").value = '';
+    }
+
+    function applyInterest() {
+        if (interestEnabled) {
+            balance += balance * interestRate;
+            alert('Interés aplicado. Saldo actualizado: $' + balance.toFixed(2));
+            document.getElementById("balance").innerText = balance.toFixed(2);
+        } else {
+            alert('La cuenta no tiene tasa de interés habilitada.');
+        }
+    }
+
+    function logout() {
+        document.getElementById("menu-screen").classList.add("hidden");
+        document.getElementById("register-screen").classList.remove("hidden");
+        document.getElementById("name-input").value = '';
+        document.getElementById("pin-input").value = '';
+        document.getElementById("interest-checkbox").checked = false;
+        document.getElementById("register-message").innerText = '';
+    }
+</script>
+
+</body>
+</html>
