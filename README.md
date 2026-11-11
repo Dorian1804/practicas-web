@@ -29,6 +29,10 @@ HTML, CSS, JavaScript, PHP y MySQL. Colección de prácticas académicas, organi
 | [agregar · fdf32e](proyectos/agregar-fdf32e/) | 2 | Fuente recuperada |
 | [Tarjetas de perfil · fdf439](proyectos/tarjetas-perfil-fdf439/) | 4 | Fuente recuperada |
 
+## TaskFlow
+
+- [TaskFlow · local Kanban board](proyectos/taskflow-local/README.md) — recovered page with original attribution.
+
 ## Proyectos incorporados
 
 - [Profile Studio · PHP y MySQL](proyectos/profile-studio/README.md)

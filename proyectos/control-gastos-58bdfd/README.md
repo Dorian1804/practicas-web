@@ -24,7 +24,6 @@ HTML, CSS, JavaScript, PHP y MySQL.
 - [script.js](script.js)
 - [style (1).css](style%20%281%29.css)
 - [style.css](style.css)
-- [TaskFlow_preview.html](TaskFlow_preview.html)
 
 ## Cómo ejecutarlo
 
@@ -33,3 +32,5 @@ Para HTML/CSS/JavaScript, abre el archivo HTML de entrada con un servidor local.
 ## Estado
 
 Fuente académica recuperada.  No se ha comprobado su funcionamiento completo en esta revisión. Las variantes se mantienen separadas para conservar su contenido.
+
+TaskFlow was moved to [its own project](../taskflow-local/README.md).
