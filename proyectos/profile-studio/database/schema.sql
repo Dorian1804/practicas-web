@@ -1,0 +1,25 @@
+-- Esquema sin registros personales para el entorno local.
+CREATE DATABASE IF NOT EXISTS web2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE web2;
+CREATE TABLE IF NOT EXISTS usuarios (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre_completo VARCHAR(150) NOT NULL,
+  fecha_nacimiento DATE NOT NULL,
+  nivel_educativo VARCHAR(30) NOT NULL,
+  telefono VARCHAR(25) NOT NULL,
+  horas_programando DECIMAL(4,1) NOT NULL DEFAULT 0,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  nickname VARCHAR(40) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS tarjetas (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  usuario_id BIGINT UNSIGNED NOT NULL,
+  nombre VARCHAR(150) NOT NULL,
+  biografia TEXT NOT NULL,
+  avatar_url VARCHAR(500) NOT NULL,
+  color CHAR(7) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

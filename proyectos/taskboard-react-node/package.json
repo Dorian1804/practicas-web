@@ -1,0 +1,13 @@
+{
+  "name": "taskboard-react-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --outfile=public/app.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": { "react": "19.2.0", "react-dom": "19.2.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}
