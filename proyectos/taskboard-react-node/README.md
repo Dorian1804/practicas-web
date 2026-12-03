@@ -34,3 +34,9 @@ Abre http://localhost:3000. La variable `PORT` permite cambiar el puerto. El ser
 ## Datos y límites
 
 Las tareas se guardan en `data/tasks.json`, excluido de Git. No requiere contraseñas ni servicios externos. Es una aplicación local de un solo usuario: no tiene autenticación, colaboración ni base transaccional. La cola serializa cambios dentro de un proceso; no permite múltiples servidores sobre el mismo archivo. No la expongas como servicio público sin añadir controles adecuados.
+
+## Preview
+
+![Taskboard with synthetic tasks](docs/preview.png)
+
+Captured locally with invented tasks. The persisted data file is excluded from Git.
